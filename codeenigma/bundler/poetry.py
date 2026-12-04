@@ -27,7 +27,10 @@ class PoetryBundler(IBundler):
 
         # check if the pyproject.toml is in poetry format
         with open(module_path.parent / "pyproject.toml", "rb") as f:
-            import tomllib
+            try:
+                import tomllib
+            except ModuleNotFoundError:  # Python 3.10
+                import tomli as tomllib
 
             content = tomllib.load(f)
             try:
