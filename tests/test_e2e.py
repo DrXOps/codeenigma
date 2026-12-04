@@ -2,7 +2,7 @@ import os
 import subprocess
 import sys
 import time
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import TestCase
 
@@ -60,7 +60,7 @@ class TestCodeEnigmaCLI(TestCase):  # pragma: no cover
             Path(__file__).parent / "example_module" / "example_module"
         )
 
-        expiration_date = str((datetime.now(UTC) + timedelta(seconds=5)).isoformat())
+        expiration_date = str((datetime.now(timezone.utc) + timedelta(seconds=5)).isoformat())
 
         result = self.runner.invoke(
             app,

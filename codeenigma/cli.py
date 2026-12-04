@@ -2,7 +2,7 @@
 CLI interface for CodeEnigma
 """
 
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 import typer
@@ -87,7 +87,7 @@ def obfuscate(
             )
             raise typer.Exit(1) from None
 
-    if expiration_date and expiration_date < datetime.now(tz=UTC):
+    if expiration_date and expiration_date < datetime.now(tz=timezone.utc):
         console.print(
             "[bold red]Error: Expiration date must be in the future[/bold red]"
         )
